@@ -1,5 +1,6 @@
 #ifndef LOCK_H
 #define LOCK_H
+
 class Lock {
     bool unlocked;
     static int totalUnlocks;
