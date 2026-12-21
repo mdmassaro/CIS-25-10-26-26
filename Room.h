@@ -7,9 +7,12 @@
 #include "Player.h"
 #include "Item.h"
 
+class Door;
+
 class Room {
     private:
         Player * player;
+        Door * door;
         // holder for the map, maybe char[]
         // char* mapRow1;
         // char* mapRow2;
@@ -32,5 +35,7 @@ class Room {
         bool canMove(int x, int y);
         void placeItem(Item * i, int x, int y);
         Item takeItem(int x, int y);
+        void setDoor(Door * door);
+        Door getDoor() const;
 };
 #endif

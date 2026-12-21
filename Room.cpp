@@ -1,4 +1,5 @@
 #include "Room.h"
+#include "Door.h"
 #include <iostream>
 using namespace std;
 
@@ -8,6 +9,7 @@ Room::Room(int x, int y, Player * player){
     this->height = y;
     this->mapRows = new char*[y];
     this->player = player;
+    this->door = nullptr;
 
     // j is count of columns, i is count of rows
 
@@ -17,9 +19,9 @@ Room::Room(int x, int y, Player * player){
             if(i == 0 || j == 0 || i == (y-1) || j == (x-1)){
                 this->mapRows[i][j] = '#';
             }
-            else if(rand() % 8 == 0 && i > 1 && i <(y-2) && j > 1 && j < (x-2)){
+            /*else if(rand() % 8 == 0 && i > 1 && i <(y-2) && j > 1 && j < (x-2)){
                 this->mapRows[i][j] = '#';
-            }
+            }*/
             else{
                 this->mapRows[i][j] = ' ';
             }
@@ -48,7 +50,7 @@ char Room::tileAt(int x, int y){
 }
 
 bool Room::canMove(int x, int y){
-    if(mapRows[y][x] != '#'){
+    if(mapRows[y][x] != '#' || mapRows[y][x] != '+'){
         return true;
     } else {
         return false;
@@ -63,4 +65,14 @@ Item Room::takeItem(int x, int y){
     Item newItem(this->mapRows[y][x], Item::getNameFromId(this->mapRows[y][x]));
     this->mapRows[y][x] = ' ';
     return newItem;
+}
+
+void Room::setDoor(Door * door){
+    this->door = door;
+    this->mapRows[door->getY(this)][door->getX(this)] = '+';
+}
+
+Door Room::getDoor() const {
+    if(door){ return *door; }
+    //else{ return nullptr; }
 }
